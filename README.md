@@ -1,51 +1,37 @@
-# Welcome to your Expo app 👋
+# Üniversite React Native Ödevi: Zaman Takip Uygulaması
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Bu proje, bir mobil uygulamada zaman takibi (Timer/Time Tracking) işlevselliğini göstermek amacıyla React Native ve Expo Router kullanılarak geliştirilmiştir. Uygulama, kullanıcının farklı projeler için zamanlayıcıları oluşturmasına, düzenlemesine, başlatıp durdurmasına ve silmesine olanak tanır.
 
-## Get started
+## Proje Teknolojileri
 
-1. Install dependencies
+* **Çerçeve:** React Native
+* **Geliştirme Ortamı:** Expo (Expo Router ile dosya tabanlı navigasyon)
+* **Dil:** TypeScript (TSX)
+* **Durum Yönetimi:** React Hooks (`useState`, `useEffect`)
 
-   ```bash
-   npm install
-   ```
+## Temel Özellikler
 
-2. Start the app
+Uygulama, aşağıdaki temel işlevsellikleri içerir:
 
-   ```bash
-   npx expo start
-   ```
+1.  **Zamanlayıcı Listesi:** Oluşturulan tüm zamanlayıcıların listelenmesi.
+2.  **Zaman Takibi:** Her saniye güncellenen, çalışan zamanlayıcı süresinin gösterilmesi (`useEffect` ve `setInterval` ile yönetilir).
+3.  **Başlat/Durdur:** Zamanlayıcıları başlatma (Yeşil `Start` düğmesi) ve durdurma (Kırmızı `Stop` düğmesi).
+4.  **Ekleme:** Yeni bir zamanlayıcı oluşturma formu (`ToggleableTimerForm` bileşeni).
+5.  **Düzenleme ve Silme:** Başlık ve Proje bilgilerini düzenleme (`TimerForm` bileşeni) ve zamanlayıcıyı listeden kaldırma.
+6.  **Görünüm Yönetimi:** Zamanlayıcının normal görünümü (`Timer`) ile düzenleme formu (`TimerForm`) arasında dinamik geçiş (`EditableTimer` bileşeni).
 
-In the output, you'll find options to open the app in a
+## Proje Yapısı
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Uygulamanın temel mantığı ve bileşen hiyerarşisi aşağıdaki gibidir:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Dosya / Klasör | Açıklama |
+| :--- | :--- |
+| `app/index.tsx` | **Ana Sayfa (Veri Kaynağı):** Uygulamanın tüm `timers` state'ini tutar ve süreyi güncelleme (`useEffect` ile 1 saniyede bir) mantığını yönetir. |
+| `components/` | Uygulamanın tekrar eden kullanıcı arayüzü (UI) bileşenlerini içerir. |
+| `components/EditableTimer.tsx` | `Timer` ve `TimerForm` arasında geçişi sağlayan akıllı bileşen. |
+| `components/Timer.tsx` | Zamanlayıcının görüntülenme modu (Başlık, Süre, Start/Stop düğmeleri). |
+| `components/TimerForm.tsx` | Başlık ve Proje adının girildiği düzenleme formu. |
+| `components/ToggleableTimerForm.tsx`| Yeni zamanlayıcı ekleme düğmesi ve formu açma/kapama mantığı. |
+| `utils/TimerUtils.ts` | Milisaniye cinsinden süreyi **HH:MM:SS** formatına dönüştüren yardımcı fonksiyon. |
+| `app/_layout.tsx` | Expo Router tarafından kullanılan ana navigasyon (Sekme Çubuğu) yapısını tanımlar. |
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-# TimerAPP
